@@ -105,12 +105,14 @@ describe.skipIf(!hasDuckd)("ZRAM API against real duckd", CONTRACT, () => {
     },
   )
   it.each(["9007199254740992", "9007199254740993", "18446744073709551615"])(
-    "rejects a memory limit that cannot be represented exactly: %s",
+    "nulls a memory limit that cannot be represented exactly: %s",
     async (limit) => {
       host = installHost({
         files: { ...deviceFiles, "/sys/block/zram0/mm_stat": `0 0 0 ${limit} 0 0 0 0 0\n` },
       })
-      await expect(zramApi.status()).rejects.toMatchObject({ code: "contract_mismatch" })
+      const status = await zramApi.status()
+      expect(status.devices[0]?.stats.memory_limit).toBeNull()
+      expect(status.devices[0]?.blocked).toContain("stats_unknown")
     },
   )
   it("retains explicit confirmation and rejects malformed input before worker startup", async () => {
