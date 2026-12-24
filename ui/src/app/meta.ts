@@ -2,6 +2,7 @@ export const AUTHORS = [
   { name: "Eltavine", url: "https://github.com/eltavine" },
   { name: "KOW", url: "https://github.com/KOWX712" },
   { name: "MhmRdd", url: "https://github.com/MhmRdd" },
+  { name: "初春在鹿野", url: "https://github.com/Guxin12" },
 ] as const
 
 export const ACKNOWLEDGEMENTS = [
