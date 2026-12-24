@@ -66,9 +66,19 @@ fn initialization(root: &Path, size: u64) -> Result<bool> {
     );
     Ok(size > 0)
 }
+/// JSON numbers must stay within JS Number.MAX_SAFE_INTEGER or the WebUI
+/// contract fails the entire status payload. Vendor kernels sometimes
+/// underflow compr_data_size into values near U64_MAX.
+const MAX_SAFE_JSON_INT: u64 = 9_007_199_254_740_991;
+
 fn memory_stats(text: &str) -> Stats {
     let mut fields = text.split_whitespace().take(4);
-    let mut next = || fields.next().and_then(|s| s.parse::<u64>().ok());
+    let mut next = || {
+        fields
+            .next()
+            .and_then(|s| s.parse::<u64>().ok())
+            .filter(|&n| n <= MAX_SAFE_JSON_INT)
+    };
     Stats {
         original: next(),
         compressed: next(),

@@ -3,6 +3,15 @@ import { z } from "zod"
 import { duckd } from "@/core/duckd"
 
 const unsigned = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
+
+/** Stats may arrive oversized from vendor kernels; coerce to null instead of failing the whole status. */
+const statsUnsigned = z.preprocess((value) => {
+  if (typeof value === "number" && !Number.isSafeInteger(value)) {
+    return null
+  }
+  return value
+}, unsigned.nullable())
+
 const configSchema = z.object({
   size_bytes: unsigned,
   algorithm: z.string(),
@@ -11,10 +20,10 @@ const configSchema = z.object({
 })
 export type ZramConfig = z.infer<typeof configSchema>
 const statsSchema = z.object({
-  original: unsigned.nullable(),
-  compressed: unsigned.nullable(),
-  memory_used: unsigned.nullable(),
-  memory_limit: unsigned.nullable(),
+  original: statsUnsigned,
+  compressed: statsUnsigned,
+  memory_used: statsUnsigned,
+  memory_limit: statsUnsigned,
 })
 const swapSchema = z.object({
   path: z.string(),

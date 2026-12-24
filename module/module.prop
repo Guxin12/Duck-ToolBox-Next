@@ -2,6 +2,6 @@ id=duck-toolbox
 name=Duck ToolBox
 version=0.2.3-Stable
 versionCode=198
-author=Eltavine & KOW & MhmRdd
+author=Eltavine & KOW & MhmRdd & 初春在鹿野
 description=Android attestation toolbox: Tricky Store / TEESimulator / OhMyKeymint manager (a full Tricky Addon port), RKP workbench and device ID provisioning (Qualcomm / MediaTek TrustKernel), in one WebUI.
 updateJson=https://raw.githubusercontent.com/eltavine/Duck-ToolBox/main/update.json
